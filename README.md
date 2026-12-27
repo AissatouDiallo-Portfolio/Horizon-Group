@@ -1,8 +1,8 @@
-<p><a href="https://github.com/Aissatoudiallo444#mes-projets"><img src="visuels/projets.png" width="129" alt="Mes projets"></a> &nbsp; <a href="https://Aissatoudiallo444.github.io/Aissatoudiallo444/#HG/video"><img src="visuels/lecture.png" width="154" alt="Vidéo Power BI"></a> <a href="09_Note/Synthese.pdf"><img src="visuels/fiche.png" width="147" alt="Synthèse PDF"></a> <a href="#fichiers-et-code"><img src="visuels/sources.png" width="162" alt="Fichiers et code"></a></p>
+<p><a href="https://aissatoudiallo444.github.io/Horizon-Group/"><img src="visuels/projets.png" width="129" alt="Mes projets"></a> &nbsp; <a href="https://aissatoudiallo444.github.io/Horizon-Group/#HG/video"><img src="visuels/lecture.png" width="154" alt="Vidéo Power BI"></a> <a href="09_Note/Synthese.pdf"><img src="visuels/fiche.png" width="147" alt="Synthèse PDF"></a> <a href="#fichiers-et-code"><img src="visuels/sources.png" width="162" alt="Fichiers et code"></a></p>
 
 <img src="visuels/entete.jpg" width="100%" alt="Horizon Group · Pourquoi l’EBITDA reste-t-il sous le budget ?">
 
-<table><tr><td width="43%"><a href="https://Aissatoudiallo444.github.io/Aissatoudiallo444/#HG/video"><img src="visuels/demo.jpg" width="100%" alt="Voir la vidéo Power BI · Horizon Group"></a></td><td valign="middle"><strong>En 2025, le pôle Support concentre 1 068 278 € des 1 949 381 € de retard du groupe. Les abonnements expliquent à eux seuls 467 092 € de cet écart.</strong><br><br>Je rapprocherais les contrats, les factures et les avoirs du Support pour distinguer les décalages de facturation des ventes perdues. Pour les engagements à dix-huit mois, je retiendrais le scénario prudent de 27,74 M€ d’EBITDA.</td></tr></table>
+<table><tr><td width="43%"><a href="https://aissatoudiallo444.github.io/Horizon-Group/#HG/video"><img src="visuels/demo.jpg" width="100%" alt="Voir la vidéo Power BI · Horizon Group"></a></td><td valign="middle"><strong>En 2025, le pôle Support concentre 1 068 278 € des 1 949 381 € de retard du groupe. Les abonnements expliquent à eux seuls 467 092 € de cet écart.</strong><br><br>Je rapprocherais les contrats, les factures et les avoirs du Support pour distinguer les décalages de facturation des ventes perdues. Pour les engagements à dix-huit mois, je retiendrais le scénario prudent de 27,74 M€ d’EBITDA.</td></tr></table>
 
 | EBITDA sur un an | Écart au budget | Part du Support |
 | :--- | :--- | :--- |
@@ -51,4 +51,4 @@ Dans Etude.sqlite, exécuter Passerelle.sql et filtrer le Support en 2025. Les v
 
 ---
 
-© Aissatou Diallo · [Conditions de réutilisation](NOTICE.md) · [Mes projets](https://github.com/Aissatoudiallo444#mes-projets)
+© Aissatou Diallo · [Conditions de réutilisation](NOTICE.md) · [Mes projets](https://aissatoudiallo444.github.io/Horizon-Group/)
