@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "722d5dac64fb7a51288f",
+  "displayName": "Repères du pôle",
+  "displayOption": "FitToPage",
+  "width": 450,
+  "height": 287,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EFF5F2'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "type": "Tooltip",
+  "visibility": "HiddenInViewMode",
+  "pageBinding": {
+    "name": "5ca4125b9c82ca536e3e",
+    "type": "Tooltip",
+    "acceptsFilterContext": "Default",
+    "parameters": [
+      {
+        "name": "547cdc8907c8ba6764f2",
+        "boundFilter": "549c3a6f3f1dc15682c0",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Pole"
+              }
+            },
+            "Property": "Pole"
+          }
+        },
+        "asAggregation": false
+      }
+    ]
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "549c3a6f3f1dc15682c0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Pole"
+              }
+            },
+            "Property": "Pole"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      }
+    ]
+  }
+}

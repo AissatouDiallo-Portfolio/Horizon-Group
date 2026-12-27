@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "d95c640e08a2240ff651",
+  "displayName": "Détail du pôle",
+  "displayOption": "FitToPage",
+  "width": 1500,
+  "height": 891,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EFF5F2'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "type": "Drillthrough",
+  "visibility": "HiddenInViewMode",
+  "pageBinding": {
+    "name": "259f3bb04bd3ce22b19f",
+    "type": "Drillthrough",
+    "acceptsFilterContext": "Default",
+    "parameters": [
+      {
+        "name": "1713373dc1d22710ea44",
+        "boundFilter": "4267217675b8f23d99e7",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Pole"
+              }
+            },
+            "Property": "Pole"
+          }
+        },
+        "asAggregation": false
+      }
+    ]
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "4267217675b8f23d99e7",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Pole"
+              }
+            },
+            "Property": "Pole"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  }
+}

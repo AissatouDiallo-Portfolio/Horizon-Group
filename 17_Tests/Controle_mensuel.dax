@@ -1,0 +1,11 @@
+// Aissatou Diallo / Horizon Group
+// À rapprocher de 07_Data/Prevision_18_mois.csv.
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Horizon'[Echeance],
+    TREATAS({2025}, 'Calendrier'[Exercice]),
+    TREATAS({5}, 'Croissance'[Points]), TREATAS({3}, 'Inflation'[Points]),
+    "Mois", [Période projetée], "CA", [CA projeté],
+    "Charges", [Charges projetées], "EBITDA", [EBITDA projeté]
+)
+ORDER BY 'Horizon'[Echeance]

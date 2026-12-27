@@ -1,0 +1,221 @@
+﻿Pole;Mesure;Valeur de référence
+Conseil;CA réalisé;21147215
+Conseil;CA budgété;21244832
+Conseil;Charges réelles;16701592
+Conseil;Charges prévues;16504130
+Conseil;EBITDA réalisé;4445623
+Conseil;EBITDA budget;4740702
+Conseil;Écart CA;-97617
+Conseil;Écart charges;197462
+Conseil;Effet charges;-197462
+Conseil;Écart EBITDA;-295079
+Conseil;Écart relatif;-0.062243735210523676
+Conseil;Marge réelle;0.21022262269523434
+Conseil;Marge prévue;0.22314612796184974
+Conseil;Écart de marge;-1.2923505266615398
+Conseil;Volume;648
+Conseil;Sous objectif;375
+Conseil;Part sous objectif;0.5787037037037037
+Conseil;Écart brut défavorable;724759
+Conseil;Part du CA visible;0.25501253657198575
+Conseil;Rang de dérive;3
+Conseil;Contrôle du pont;0
+Conseil;Contrôle comptable;0
+Conseil;Lecture du budget;Sous le budget
+Conseil;CA N-1;19189965
+Conseil;EBITDA N-1;4007748
+Conseil;Variation annuelle;437875
+Conseil;Croissance annuelle;0.10925711896057337
+Conseil;Cumul EBITDA;4445623
+Conseil;Cumul budget;4740702
+Conseil;Derniers 12 mois;4445623
+Conseil;Écart moyen mensuel;-24589.916666666668
+Conseil;Exercice de base;2025
+Conseil;Hypothèse ventes;0.05
+Conseil;Hypothèse charges;0.03
+Conseil;Période projetée;2026-01
+Conseil;CA projeté;1740242.7000000002
+Conseil;Charges projetées;1355616.99
+Conseil;EBITDA projeté;384625.7100000002
+Conseil;Marge projetée;0.22101843036031707
+Conseil;Résultat à taux égaux;358303.05
+Conseil;Effet maîtrise des coûts;26322.660000000207
+Conseil;Lignes notées;648
+Conseil;Cas du test;375
+Conseil;Lignes revues;43
+Conseil;Incidents repérés;43
+Conseil;Montant couvert;152193
+Conseil;Précision;1.0
+Conseil;Rappel;0.11466666666666667
+Conseil;Part couverte;0.20999118327609592
+Conseil;Faux positifs;0
+Conseil;File mensuelle;43
+Conseil;Dérives repérées;43
+Conseil;Rappel logistique;0.11466666666666667
+Conseil;Couverture en euros;152193
+Conseil;Couverture logistique;0.20999118327609592
+Formation;CA réalisé;20910186
+Formation;CA budgété;21020987
+Formation;Charges réelles;16543022
+Formation;Charges prévues;16328906
+Formation;EBITDA réalisé;4367164
+Formation;EBITDA budget;4692081
+Formation;Écart CA;-110801
+Formation;Écart charges;214116
+Formation;Effet charges;-214116
+Formation;Écart EBITDA;-324917
+Formation;Écart relatif;-0.06924795202810864
+Formation;Marge réelle;0.20885342674618007
+Formation;Marge prévue;0.22320935739125855
+Formation;Écart de marge;-1.4355930645078478
+Formation;Volume;648
+Formation;Sous objectif;385
+Formation;Part sous objectif;0.5941358024691358
+Formation;Écart brut défavorable;742755
+Formation;Part du CA visible;0.252154223241785
+Formation;Rang de dérive;2
+Formation;Contrôle du pont;0
+Formation;Contrôle comptable;0
+Formation;Lecture du budget;Sous le budget
+Formation;CA N-1;19880492
+Formation;EBITDA N-1;4112855
+Formation;Variation annuelle;254309
+Formation;Croissance annuelle;0.06183271717578179
+Formation;Cumul EBITDA;4367164
+Formation;Cumul budget;4692081
+Formation;Derniers 12 mois;4367164
+Formation;Écart moyen mensuel;-27076.416666666668
+Formation;Exercice de base;2025
+Formation;Hypothèse ventes;0.05
+Formation;Hypothèse charges;0.03
+Formation;Période projetée;2026-01
+Formation;CA projeté;1952064.4500000002
+Formation;Charges projetées;1495351.94
+Formation;EBITDA projeté;456712.51000000024
+Formation;Marge projetée;0.23396384786373225
+Formation;Résultat à taux égaux;427676.55000000005
+Formation;Effet maîtrise des coûts;29035.960000000196
+Formation;Lignes notées;648
+Formation;Cas du test;385
+Formation;Lignes revues;44
+Formation;Incidents repérés;42
+Formation;Montant couvert;134933
+Formation;Précision;0.9545454545454546
+Formation;Rappel;0.10909090909090909
+Formation;Part couverte;0.18166555593701827
+Formation;Faux positifs;2
+Formation;File mensuelle;44
+Formation;Dérives repérées;42
+Formation;Rappel logistique;0.10909090909090909
+Formation;Couverture en euros;134933
+Formation;Couverture logistique;0.18166555593701827
+Logiciels;CA réalisé;20573272
+Logiciels;CA budgété;20631957
+Logiciels;Charges réelles;16225322
+Logiciels;Charges prévues;16022900
+Logiciels;EBITDA réalisé;4347950
+Logiciels;EBITDA budget;4609057
+Logiciels;Écart CA;-58685
+Logiciels;Écart charges;202422
+Logiciels;Effet charges;-202422
+Logiciels;Écart EBITDA;-261107
+Logiciels;Écart relatif;-0.056650850705469685
+Logiciels;Marge réelle;0.21133974216643808
+Logiciels;Marge prévue;0.2233940774498512
+Logiciels;Écart de marge;-1.2054335283413127
+Logiciels;Volume;648
+Logiciels;Sous objectif;360
+Logiciels;Part sous objectif;0.5555555555555556
+Logiciels;Écart brut défavorable;693456
+Logiciels;Part du CA visible;0.24809140486373313
+Logiciels;Rang de dérive;4
+Logiciels;Contrôle du pont;0
+Logiciels;Contrôle comptable;0
+Logiciels;Lecture du budget;Sous le budget
+Logiciels;CA N-1;19738578
+Logiciels;EBITDA N-1;4154527
+Logiciels;Variation annuelle;193423
+Logiciels;Croissance annuelle;0.04655716523204687
+Logiciels;Cumul EBITDA;4347950
+Logiciels;Cumul budget;4609057
+Logiciels;Derniers 12 mois;4347950
+Logiciels;Écart moyen mensuel;-21758.916666666668
+Logiciels;Exercice de base;2025
+Logiciels;Hypothèse ventes;0.05
+Logiciels;Hypothèse charges;0.03
+Logiciels;Période projetée;2026-01
+Logiciels;CA projeté;1838706.4500000002
+Logiciels;Charges projetées;1400268.52
+Logiciels;EBITDA projeté;438437.93000000017
+Logiciels;Marge projetée;0.23844911731288054
+Logiciels;Résultat à taux égaux;411248.25
+Logiciels;Effet maîtrise des coûts;27189.680000000168
+Logiciels;Lignes notées;648
+Logiciels;Cas du test;360
+Logiciels;Lignes revues;30
+Logiciels;Incidents repérés;28
+Logiciels;Montant couvert;89126
+Logiciels;Précision;0.9333333333333333
+Logiciels;Rappel;0.07777777777777778
+Logiciels;Part couverte;0.12852437645647308
+Logiciels;Faux positifs;2
+Logiciels;File mensuelle;30
+Logiciels;Dérives repérées;28
+Logiciels;Rappel logistique;0.07777777777777778
+Logiciels;Couverture en euros;89126
+Logiciels;Couverture logistique;0.12852437645647308
+Support;CA réalisé;20295505
+Support;CA budgété;21067571
+Support;Charges réelles;16661729
+Support;Charges prévues;16365517
+Support;EBITDA réalisé;3633776
+Support;EBITDA budget;4702054
+Support;Écart CA;-772066
+Support;Écart charges;296212
+Support;Effet charges;-296212
+Support;Écart EBITDA;-1068278
+Support;Écart relatif;-0.2271939029198729
+Support;Marge réelle;0.17904338916425092
+Support;Marge prévue;0.22318918493261516
+Support;Écart de marge;-4.414579576836425
+Support;Volume;648
+Support;Sous objectif;499
+Support;Part sous objectif;0.7700617283950617
+Support;Écart brut défavorable;1266008
+Support;Part du CA visible;0.2447418353224961
+Support;Rang de dérive;1
+Support;Contrôle du pont;0
+Support;Contrôle comptable;0
+Support;Lecture du budget;Sous le budget
+Support;CA N-1;18897791
+Support;EBITDA N-1;3410094
+Support;Variation annuelle;223682
+Support;Croissance annuelle;0.06559408626272473
+Support;Cumul EBITDA;3633776
+Support;Cumul budget;4702054
+Support;Derniers 12 mois;3633776
+Support;Écart moyen mensuel;-89023.16666666667
+Support;Exercice de base;2025
+Support;Hypothèse ventes;0.05
+Support;Hypothèse charges;0.03
+Support;Période projetée;2026-01
+Support;CA projeté;1840088.25
+Support;Charges projetées;1475367.8800000001
+Support;EBITDA projeté;364720.3699999999
+Support;Marge projetée;0.19820808594370398
+Support;Résultat à taux égaux;336072.45
+Support;Effet maîtrise des coûts;28647.919999999867
+Support;Lignes notées;648
+Support;Cas du test;499
+Support;Lignes revues;147
+Support;Incidents repérés;146
+Support;Montant couvert;520969
+Support;Précision;0.9931972789115646
+Support;Rappel;0.2925851703406814
+Support;Part couverte;0.41150529854471696
+Support;Faux positifs;1
+Support;File mensuelle;147
+Support;Dérives repérées;146
+Support;Rappel logistique;0.2925851703406814
+Support;Couverture en euros;520969
+Support;Couverture logistique;0.41150529854471696

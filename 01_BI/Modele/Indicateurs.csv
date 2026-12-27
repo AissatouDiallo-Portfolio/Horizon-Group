@@ -1,0 +1,72 @@
+﻿Table;Dossier;Indicateur;Sens métier;Format;Expression
+Finance;01 Résultat;CA réalisé;Ventes comptabilisées.;"#,0 ""€"";-#,0 ""€"";0 ""€""";SUM('Finance'[CA])
+Finance;01 Résultat;CA budgété;Ventes inscrites au budget.;"#,0 ""€"";-#,0 ""€"";0 ""€""";SUM('Finance'[Plan])
+Finance;01 Résultat;Charges réelles;Charges opérationnelles constatées, affichées en positif.;"#,0 ""€"";-#,0 ""€"";0 ""€""";SUM('Finance'[Charges])
+Finance;01 Résultat;Charges prévues;Charges opérationnelles budgétées, en positif.;"#,0 ""€"";-#,0 ""€"";0 ""€""";SUM('Finance'[ChargesPlan])
+Finance;01 Résultat;EBITDA réalisé;Ventes diminuées des charges opérationnelles dans ce cas simplifié.;"#,0 ""€"";-#,0 ""€"";0 ""€""";SUM('Finance'[EBITDA])
+Finance;01 Résultat;EBITDA budget;Objectif de résultat avant amortissements.;"#,0 ""€"";-#,0 ""€"";0 ""€""";SUM('Finance'[Objectif])
+Finance;02 Écarts;Écart CA;Effet des ventes sur le résultat.;"#,0 ""€"";-#,0 ""€"";0 ""€""";[CA réalisé] - [CA budgété]
+Finance;02 Écarts;Écart charges;Une valeur positive signale un dépassement de coûts.;"#,0 ""€"";-#,0 ""€"";0 ""€""";[Charges réelles] - [Charges prévues]
+Finance;02 Écarts;Effet charges;Contribution des charges à la variation de résultat.;"#,0 ""€"";-#,0 ""€"";0 ""€""";-[Écart charges]
+Finance;02 Écarts;Écart EBITDA;Une valeur négative signale un retard sur le budget.;"#,0 ""€"";-#,0 ""€"";0 ""€""";[EBITDA réalisé] - [EBITDA budget]
+Finance;02 Écarts;Écart relatif;Écart du résultat rapporté à la valeur absolue du budget.;"0.00%;-0.00%;0.00%";DIVIDE([Écart EBITDA], ABS([EBITDA budget]))
+Finance;02 Écarts;Marge réelle;Ratio des montants cumulés, sans moyenne de ratios.;"0.00%;-0.00%;0.00%";DIVIDE([EBITDA réalisé],[CA réalisé])
+Finance;02 Écarts;Marge prévue;Marge inscrite au budget.;"0.00%;-0.00%;0.00%";DIVIDE([EBITDA budget],[CA budgété])
+Finance;02 Écarts;Écart de marge;Écart entre les marges en points de pourcentage.;"0.00 ""pt"";-0.00 ""pt"";0.00 ""pt""";IF(NOT ISBLANK([Marge réelle]) && NOT ISBLANK([Marge prévue]),100 * ([Marge réelle]-[Marge prévue]))
+Finance;02 Écarts;Volume;Nombre de lignes de contrats et non de clients.;#,0;COUNTROWS(Finance)
+Finance;02 Écarts;Sous objectif;Nombre de lignes sous le budget.;#,0;SUM('Finance'[Cible])
+Finance;02 Écarts;Part sous objectif;Fréquence de sous-performance.;"0.00%;-0.00%;0.00%";DIVIDE([Sous objectif],[Volume])
+Finance;02 Écarts;Écart brut défavorable;Somme des écarts défavorables avant compensation des lignes favorables.;"#,0 ""€"";-#,0 ""€"";0 ""€""";SUMX('Finance', MAX(0,'Finance'[Objectif]-'Finance'[EBITDA]))
+Finance;02 Écarts;Part du CA visible;Contribution du pôle au chiffre d’affaires de la sélection.;"0.00%;-0.00%;0.00%";DIVIDE([CA réalisé],CALCULATE([CA réalisé],ALLSELECTED('Pole'[Pole])))
+Finance;02 Écarts;Rang de dérive;Le rang 1 désigne l’écart le moins favorable dans la sélection.;#,0;IF(ISINSCOPE('Pole'[Pole]), RANKX(ALLSELECTED('Pole'[Pole]), [Écart EBITDA], , ASC, DENSE))
+Finance;02 Écarts;Contrôle du pont;Doit être nul dans tout contexte.;"#,0 ""€"";-#,0 ""€"";0 ""€""";[Écart EBITDA]-[Écart CA]-[Effet charges]
+Finance;02 Écarts;Contrôle comptable;Vérifie la réconciliation des trois agrégats.;"#,0 ""€"";-#,0 ""€"";0 ""€""";[EBITDA réalisé]-[CA réalisé]+[Charges réelles]
+Finance;02 Écarts;Lecture du budget;Qualifie le sens de l’écart.;Texte;"SWITCH(TRUE(), ISBLANK([EBITDA réalisé]),BLANK(),[Écart EBITDA]<0,""Sous le budget"",[Écart EBITDA]>0,""Au-dessus du budget"",""Conforme"")"
+Finance;03 Temps;CA N-1;Même période de l’exercice précédent.;"#,0 ""€"";-#,0 ""€"";0 ""€""";IF(HASONEVALUE('Calendrier'[Exercice]),CALCULATE([CA réalisé],SAMEPERIODLASTYEAR('Calendrier'[Date])))
+Finance;03 Temps;EBITDA N-1;Résultat de la période homologue.;"#,0 ""€"";-#,0 ""€"";0 ""€""";IF(HASONEVALUE('Calendrier'[Exercice]),CALCULATE([EBITDA réalisé],SAMEPERIODLASTYEAR('Calendrier'[Date])))
+Finance;03 Temps;Variation annuelle;Variation absolue de résultat. Reste vide si aucun comparable.;"#,0 ""€"";-#,0 ""€"";0 ""€""";VAR Prec = [EBITDA N-1] RETURN IF(NOT ISBLANK(Prec),[EBITDA réalisé]-Prec)
+Finance;03 Temps;Croissance annuelle;Évolution du résultat par rapport à la période homologue.;"0.00%;-0.00%;0.00%";DIVIDE([Variation annuelle],ABS([EBITDA N-1]))
+Finance;03 Temps;Cumul EBITDA;Montant cumulé depuis janvier.;"#,0 ""€"";-#,0 ""€"";0 ""€""";IF(HASONEVALUE('Calendrier'[Exercice]),TOTALYTD([EBITDA réalisé],'Calendrier'[Date]))
+Finance;03 Temps;Cumul budget;Objectif cumulé depuis janvier.;"#,0 ""€"";-#,0 ""€"";0 ""€""";IF(HASONEVALUE('Calendrier'[Exercice]),TOTALYTD([EBITDA budget],'Calendrier'[Date]))
+Finance;03 Temps;Derniers 12 mois;Douze mois disponibles jusqu’à la fin de période.;"#,0 ""€"";-#,0 ""€"";0 ""€""";VAR FinPeriode=MAX('Calendrier'[Date]) RETURN IF(FinPeriode>=DATE(2022,12,31),CALCULATE([EBITDA réalisé],REMOVEFILTERS('Calendrier'),DATESINPERIOD('Calendrier'[Date],FinPeriode,-12,MONTH)))
+Finance;03 Temps;Écart moyen mensuel;Écart moyen par mois visible.;"#,0 ""€"";-#,0 ""€"";0 ""€""";AVERAGEX(VALUES('Calendrier'[Periode]),[Écart EBITDA])
+Finance;04 Prévision;Exercice de base;Dernier exercice visible si plusieurs sont sélectionnés. La base retient douze mois.;0;SELECTEDVALUE('Calendrier'[Exercice],MAX('Calendrier'[Exercice]))
+Finance;04 Prévision;Hypothèse ventes;Par défaut +5 % par an.;"0.00%;-0.00%;0.00%";DIVIDE(SELECTEDVALUE('Croissance'[Points],5),100)
+Finance;04 Prévision;Hypothèse charges;Par défaut +3 % par an.;"0.00%;-0.00%;0.00%";DIVIDE(SELECTEDVALUE('Inflation'[Points],3),100)
+Finance;04 Prévision;Période projetée;M01 est janvier de l’année suivante.;Texte;"VAR PasMois = SELECTEDVALUE('Horizon'[Pas]) RETURN IF(NOT ISBLANK(PasMois),FORMAT(EDATE(DATE([Exercice de base],12,1),PasMois),""yyyy-MM""))"
+Finance;04 Prévision;CA projeté;Projection par mois homologue de l’année choisie. Les pôles, contrats et rôles restent filtrés.;"#,0 ""€"";-#,0 ""€"";0 ""€""";"VAR AnBase = [Exercice de base]
+VAR Taux = [Hypothèse ventes]
+RETURN SUMX(
+    VALUES('Horizon'[Pas]),
+    VAR Num = 'Horizon'[Pas]
+    VAR Origine = 1 + MOD(Num - 1,12)
+    VAR BaseMois = CALCULATE([CA réalisé], REMOVEFILTERS('Calendrier'), 'Calendrier'[Exercice] = AnBase, 'Calendrier'[MoisNo] = Origine)
+    RETURN BaseMois * POWER(1 + Taux, IF(Num > 12, 2, 1))
+)"
+Finance;04 Prévision;Charges projetées;Projection par mois homologue de l’année choisie. Les pôles, contrats et rôles restent filtrés.;"#,0 ""€"";-#,0 ""€"";0 ""€""";"VAR AnBase = [Exercice de base]
+VAR Taux = [Hypothèse charges]
+RETURN SUMX(
+    VALUES('Horizon'[Pas]),
+    VAR Num = 'Horizon'[Pas]
+    VAR Origine = 1 + MOD(Num - 1,12)
+    VAR BaseMois = CALCULATE([Charges réelles], REMOVEFILTERS('Calendrier'), 'Calendrier'[Exercice] = AnBase, 'Calendrier'[MoisNo] = Origine)
+    RETURN BaseMois * POWER(1 + Taux, IF(Num > 12, 2, 1))
+)"
+Finance;04 Prévision;EBITDA projeté;Résultat prévisionnel des mois projetés visibles.;"#,0 ""€"";-#,0 ""€"";0 ""€""";[CA projeté]-[Charges projetées]
+Finance;04 Prévision;Marge projetée;Marge des mois projetés visibles.;"0.00%;-0.00%;0.00%";DIVIDE([EBITDA projeté],[CA projeté])
+Finance;04 Prévision;Résultat à taux égaux;Charges en croissance au même rythme que les ventes. Utilisé au taux de 5 % par défaut.;"#,0 ""€"";-#,0 ""€"";0 ""€""";VAR TauxPoints = SELECTEDVALUE('Croissance'[Points],5) RETURN CALCULATE([EBITDA projeté],REMOVEFILTERS('Inflation'),TREATAS({TauxPoints},'Inflation'[Points]))
+Finance;04 Prévision;Effet maîtrise des coûts;Effet conditionnel du différentiel de croissance des charges.;"#,0 ""€"";-#,0 ""€"";0 ""€""";[EBITDA projeté]-[Résultat à taux égaux]
+Revue;05 Contrôles;Lignes notées;Population de test par méthode. Vide si plusieurs méthodes sont agrégées.;#,0;IF(HASONEVALUE('Revue'[Methode]),COUNTROWS('Revue'))
+Revue;05 Contrôles;Cas du test;Incidents du test par méthode. Vide si plusieurs méthodes sont agrégées.;#,0;IF(HASONEVALUE('Revue'[Methode]),SUM('Revue'[Cible]))
+Revue;05 Contrôles;Lignes revues;Sous-ensemble de la liste nationale qui reste visible. Vide si plusieurs méthodes sont agrégées.;#,0;IF(HASONEVALUE('Revue'[Methode]),SUM('Revue'[Retenu]))
+Revue;05 Contrôles;Incidents repérés;Vrais positifs dans les revues. Vide si plusieurs méthodes sont agrégées.;#,0;IF(HASONEVALUE('Revue'[Methode]),SUMX('Revue','Revue'[Cible]*'Revue'[Retenu]))
+Revue;05 Contrôles;Montant couvert;Dérives brutes présentes dans les dossiers retenus, sans hypothèse de récupération. Vide si plusieurs méthodes sont agrégées.;"#,0 ""€"";-#,0 ""€"";0 ""€""";IF(HASONEVALUE('Revue'[Methode]),SUMX('Revue','Revue'[Montant]*'Revue'[Retenu]))
+Revue;05 Contrôles;Précision;Vrais positifs parmi les alertes. Vide si plusieurs méthodes sont agrégées.;"0.00%;-0.00%;0.00%";IF(HASONEVALUE('Revue'[Methode]),DIVIDE([Incidents repérés],[Lignes revues]))
+Revue;05 Contrôles;Rappel;Part de toutes les dérives observées retrouvée. Vide si plusieurs méthodes sont agrégées.;"0.00%;-0.00%;0.00%";IF(HASONEVALUE('Revue'[Methode]),DIVIDE([Incidents repérés],[Cas du test]))
+Revue;05 Contrôles;Part couverte;Part du montant brut défavorable présente dans la file. Vide si plusieurs méthodes sont agrégées.;"0.00%;-0.00%;0.00%";IF(HASONEVALUE('Revue'[Methode]),DIVIDE([Montant couvert],SUM('Revue'[Montant])))
+Revue;05 Contrôles;Faux positifs;Lignes contrôlées sans dérive. Vide si plusieurs méthodes sont agrégées.;#,0;IF(HASONEVALUE('Revue'[Methode]),[Lignes revues]-[Incidents repérés])
+Revue;06 Pilotage du risque;File mensuelle;Vue du modèle sélectionné en validation, file de 22 par mois sur le test.;#,0;"CALCULATE([Lignes revues],'Revue'[Methode]=""Logistique"")"
+Revue;06 Pilotage du risque;Dérives repérées;Vue du modèle sélectionné en validation, file de 22 par mois sur le test.;#,0;"CALCULATE([Incidents repérés],'Revue'[Methode]=""Logistique"")"
+Revue;06 Pilotage du risque;Rappel logistique;Vue du modèle sélectionné en validation, file de 22 par mois sur le test.;"0.00%;-0.00%;0.00%";"CALCULATE([Rappel],'Revue'[Methode]=""Logistique"")"
+Revue;06 Pilotage du risque;Couverture en euros;Vue du modèle sélectionné en validation, file de 22 par mois sur le test.;"#,0 ""€"";-#,0 ""€"";0 ""€""";"CALCULATE([Montant couvert],'Revue'[Methode]=""Logistique"")"
+Revue;06 Pilotage du risque;Couverture logistique;Vue du modèle sélectionné en validation, file de 22 par mois sur le test.;"0.00%;-0.00%;0.00%";"CALCULATE([Part couverte],'Revue'[Methode]=""Logistique"")"

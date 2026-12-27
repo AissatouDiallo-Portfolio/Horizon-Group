@@ -1,0 +1,7 @@
+﻿Depuis 1;Vers plusieurs;Propagation;Active
+Calendrier.Date;Finance.DateMois;Sens unique;Oui
+Pole.Pole;Finance.Groupe;Sens unique;Oui
+Contrat.TypeContrat;Finance.Famille;Sens unique;Oui
+Calendrier.Date;Revue.DateMois;Sens unique;Oui
+Pole.Pole;Revue.Groupe;Sens unique;Oui
+Contrat.TypeContrat;Revue.Famille;Sens unique;Oui

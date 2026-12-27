@@ -1,0 +1,57 @@
+// Aissatou Diallo / Horizon Group
+// À lancer dans la vue Requête DAX de Power BI Desktop après actualisation.
+// Quitter toute simulation de rôle pour ces contrôles de groupe.
+// Cette requête est en lecture seule. Elle ne redéfinit aucune mesure.
+EVALUATE
+VAR CasRecette =
+    UNION(
+        ROW("Ordre", 1, "Controle", "Lignes brutes nettoyées", "Attendu", 10368, "Observe", [Volume], "Tolerance", 0.001),
+        ROW("Ordre", 2, "Controle", "Jours du calendrier", "Attendu", 1461, "Observe", COUNTROWS('Calendrier'), "Tolerance", 0.001),
+        ROW("Ordre", 3, "Controle", "Lignes classées, 4 méthodes", "Attendu", 10368, "Observe", COUNTROWS('Revue'), "Tolerance", 0.001),
+        ROW("Ordre", 4, "Controle", "Pôles distincts", "Attendu", 4, "Observe", COUNTROWS('Pole'), "Tolerance", 0.001),
+        ROW("Ordre", 5, "Controle", "Types de contrat", "Attendu", 3, "Observe", COUNTROWS('Contrat'), "Tolerance", 0.001),
+        ROW("Ordre", 6, "Controle", "CA réalisé 2025", "Attendu", 82926178, "Observe", CALCULATE([CA réalisé], 'Calendrier'[Exercice] = 2025), "Tolerance", 0.000001),
+        ROW("Ordre", 7, "Controle", "Charges réelles 2025", "Attendu", 66131665, "Observe", CALCULATE([Charges réelles], 'Calendrier'[Exercice] = 2025), "Tolerance", 0.000001),
+        ROW("Ordre", 8, "Controle", "EBITDA réalisé 2025", "Attendu", 16794513, "Observe", CALCULATE([EBITDA réalisé], 'Calendrier'[Exercice] = 2025), "Tolerance", 0.000001),
+        ROW("Ordre", 9, "Controle", "EBITDA budget 2025", "Attendu", 18743894, "Observe", CALCULATE([EBITDA budget], 'Calendrier'[Exercice] = 2025), "Tolerance", 0.000001),
+        ROW("Ordre", 10, "Controle", "Écart EBITDA 2025", "Attendu", -1949381, "Observe", CALCULATE([Écart EBITDA], 'Calendrier'[Exercice] = 2025), "Tolerance", 0.000001),
+        ROW("Ordre", 11, "Controle", "Écart CA 2025", "Attendu", -1039169, "Observe", CALCULATE([Écart CA], 'Calendrier'[Exercice] = 2025), "Tolerance", 0.000001),
+        ROW("Ordre", 12, "Controle", "Effet charges 2025", "Attendu", -910212, "Observe", CALCULATE([Effet charges], 'Calendrier'[Exercice] = 2025), "Tolerance", 0.000001),
+        ROW("Ordre", 13, "Controle", "Contrôle du pont 2025", "Attendu", 0, "Observe", CALCULATE([Contrôle du pont], 'Calendrier'[Exercice] = 2025), "Tolerance", 0.000001),
+        ROW("Ordre", 14, "Controle", "Contrôle comptable 2025", "Attendu", 0, "Observe", CALCULATE([Contrôle comptable], 'Calendrier'[Exercice] = 2025), "Tolerance", 0.000001),
+        ROW("Ordre", 15, "Controle", "EBITDA N-1 2025", "Attendu", 15685224, "Observe", CALCULATE([EBITDA N-1], 'Calendrier'[Exercice] = 2025), "Tolerance", 0.000001),
+        ROW("Ordre", 16, "Controle", "Cumul EBITDA 2025", "Attendu", 16794513, "Observe", CALCULATE([Cumul EBITDA], 'Calendrier'[Exercice] = 2025), "Tolerance", 0.000001),
+        ROW("Ordre", 17, "Controle", "Derniers 12 mois 2025", "Attendu", 16794513, "Observe", CALCULATE([Derniers 12 mois], 'Calendrier'[Exercice] = 2025), "Tolerance", 0.000001),
+        ROW("Ordre", 18, "Controle", "Volume 2025", "Attendu", 2592, "Observe", CALCULATE([Volume], 'Calendrier'[Exercice] = 2025), "Tolerance", 0.000001),
+        ROW("Ordre", 19, "Controle", "Marge réelle 2025", "Attendu", 0.20252366, "Observe", CALCULATE([Marge réelle], 'Calendrier'[Exercice] = 2025), "Tolerance", 0.000001),
+        ROW("Ordre", 20, "Controle", "Absence de référence en 2022", "Attendu", 1, "Observe", CALCULATE(IF(ISBLANK([EBITDA N-1]),1,0), 'Calendrier'[Exercice] = 2022), "Tolerance", 0.001),
+        ROW("Ordre", 21, "Controle", "Plusieurs exercices, comparable masqué", "Attendu", 1, "Observe", IF(ISBLANK([EBITDA N-1]),1,0), "Tolerance", 0.001),
+        ROW("Ordre", 22, "Controle", "Écart Support", "Attendu", -1068278, "Observe", CALCULATE([Écart EBITDA], 'Calendrier'[Exercice] = 2025, 'Pole'[Pole] = "Support"), "Tolerance", 0.001),
+        ROW("Ordre", 23, "Controle", "Écart Support et abonnement", "Attendu", -467092, "Observe", CALCULATE([Écart EBITDA], 'Calendrier'[Exercice] = 2025, 'Pole'[Pole] = "Support", 'Contrat'[TypeContrat] = "Abonnement"), "Tolerance", 0.001),
+        ROW("Ordre", 24, "Controle", "Exclure un contrat hors pôle", "Attendu", 1, "Observe", CALCULATE(IF(ISBLANK([Lecture du budget]),1,0), 'Calendrier'[Exercice] = 2022, 'Pole'[Pole] = "Support", 'Finance'[ID] = 1), "Tolerance", 0.001),
+        ROW("Ordre", 25, "Controle", "Prévision 2025 groupe  (5 / 3)", "Attendu", 30557305.5614, "Observe", CALCULATE([EBITDA projeté], 'Calendrier'[Exercice] = 2025, 'Croissance'[Points] = 5, 'Inflation'[Points] = 3), "Tolerance", 0.01),
+        ROW("Ordre", 26, "Controle", "Prévision 2025 groupe  (5 / 5)", "Attendu", 27740461.455, "Observe", CALCULATE([EBITDA projeté], 'Calendrier'[Exercice] = 2025, 'Croissance'[Points] = 5, 'Inflation'[Points] = 5), "Tolerance", 0.01),
+        ROW("Ordre", 27, "Controle", "Prévision 2025 groupe  (4 / 3)", "Attendu", 28785763.7075, "Observe", CALCULATE([EBITDA projeté], 'Calendrier'[Exercice] = 2025, 'Croissance'[Points] = 4, 'Inflation'[Points] = 3), "Tolerance", 0.01),
+        ROW("Ordre", 28, "Controle", "Prévision 2024 Support Régie (5 / 3)", "Attendu", 2175861.8279, "Observe", CALCULATE([EBITDA projeté], 'Calendrier'[Exercice] = 2024, 'Pole'[Pole] = "Support", 'Contrat'[TypeContrat] = "Régie", 'Croissance'[Points] = 5, 'Inflation'[Points] = 3), "Tolerance", 0.01),
+        ROW("Ordre", 29, "Controle", "Prévision 2023 Conseil Forfait (0 / 0)", "Attendu", 2217842.0, "Observe", CALCULATE([EBITDA projeté], 'Calendrier'[Exercice] = 2023, 'Pole'[Pole] = "Conseil", 'Contrat'[TypeContrat] = "Forfait", 'Croissance'[Points] = 0, 'Inflation'[Points] = 0), "Tolerance", 0.01),
+        ROW("Ordre", 30, "Controle", "Prévision 2022 Formation Abonnement (-10 / 20)", "Attendu", -1832102.28, "Observe", CALCULATE([EBITDA projeté], 'Calendrier'[Exercice] = 2022, 'Pole'[Pole] = "Formation", 'Contrat'[TypeContrat] = "Abonnement", 'Croissance'[Points] = -10, 'Inflation'[Points] = 20), "Tolerance", 0.01),
+        ROW("Ordre", 31, "Controle", "Prévision 2024 Logiciels  (20 / -10)", "Attendu", 18181553.04, "Observe", CALCULATE([EBITDA projeté], 'Calendrier'[Exercice] = 2024, 'Pole'[Pole] = "Logiciels", 'Croissance'[Points] = 20, 'Inflation'[Points] = -10), "Tolerance", 0.01),
+        ROW("Ordre", 32, "Controle", "Sans segment, base la plus récente", "Attendu", 30557305.5614, "Observe", [EBITDA projeté], "Tolerance", 0.01),
+        ROW("Ordre", 33, "Controle", "Sans segment, taux égaux", "Attendu", 27740461.455, "Observe", [Résultat à taux égaux], "Tolerance", 0.01),
+        ROW("Ordre", 34, "Controle", "Sans segment, sensibilité", "Attendu", 2816844.1064, "Observe", [Effet maîtrise des coûts], "Tolerance", 0.01),
+        ROW("Ordre", 35, "Controle", "File mensuelle", "Attendu", 264, "Observe", [File mensuelle], "Tolerance", 0.000001),
+        ROW("Ordre", 36, "Controle", "Dérives repérées", "Attendu", 259, "Observe", [Dérives repérées], "Tolerance", 0.000001),
+        ROW("Ordre", 37, "Controle", "Couverture en euros", "Attendu", 897221, "Observe", [Couverture en euros], "Tolerance", 0.000001),
+        ROW("Ordre", 38, "Controle", "Rappel logistique", "Attendu", 0.15997529, "Observe", [Rappel logistique], "Tolerance", 0.000001),
+        ROW("Ordre", 39, "Controle", "Couverture logistique", "Attendu", 0.26181114, "Observe", [Couverture logistique], "Tolerance", 0.000001),
+        ROW("Ordre", 40, "Controle", "Support, file mensuelle", "Attendu", 147, "Observe", CALCULATE([File mensuelle], 'Calendrier'[Exercice] = 2025, 'Pole'[Pole] = "Support"), "Tolerance", 0.001),
+        ROW("Ordre", 41, "Controle", "Support, montant repéré", "Attendu", 520969, "Observe", CALCULATE([Couverture en euros], 'Calendrier'[Exercice] = 2025, 'Pole'[Pole] = "Support"), "Tolerance", 0.001),
+        ROW("Ordre", 42, "Controle", "Écarts repérés, Neurones", "Attendu", 253, "Observe", CALCULATE([Incidents repérés], 'Revue'[Methode] = "Neurones" ), "Tolerance", 0.001),
+        ROW("Ordre", 43, "Controle", "Écarts repérés, Gradient", "Attendu", 255, "Observe", CALCULATE([Incidents repérés], 'Revue'[Methode] = "Gradient" ), "Tolerance", 0.001),
+        ROW("Ordre", 44, "Controle", "Écarts repérés, Budget", "Attendu", 158, "Observe", CALCULATE([Incidents repérés], 'Revue'[Methode] = "Budget" ), "Tolerance", 0.001)
+    )
+RETURN
+    ADDCOLUMNS(CasRecette, "Statut",
+        IF(NOT ISBLANK([Observe]) && ABS([Observe]-[Attendu]) <= [Tolerance], "OK", "A REVOIR")
+    )
+ORDER BY [Ordre]

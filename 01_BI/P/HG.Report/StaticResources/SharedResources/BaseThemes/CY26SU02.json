@@ -1,0 +1,17 @@
+{
+  "name": "CY26SU02",
+  "dataColors": [
+    "#087D73",
+    "#C68136",
+    "#243D5B",
+    "#8A5E96",
+    "#67A47C",
+    "#ADB8CB"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#0B4143",
+  "tableAccent": "#09665D",
+  "good": "#0B6C52",
+  "bad": "#B34330",
+  "neutral": "#B47423"
+}

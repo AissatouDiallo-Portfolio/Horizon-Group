@@ -1,0 +1,41 @@
+﻿Table;Champ;Type;Masqué;Définition
+Calendrier;Date;dateTime;False;Clé quotidienne
+Calendrier;Exercice;int64;False;Année civile
+Calendrier;Trimestre;string;False;Trimestre civil
+Calendrier;MoisNo;int64;True;Ordre calendaire du mois
+Calendrier;Mois;string;False;Nom du mois
+Calendrier;Periode;string;False;Mois au format AAAA-MM
+Calendrier;Semestre;string;False;S1 ou S2
+Pole;Pole;string;False;Pôle du groupe
+Pole;Code;string;False;Code du rapport
+Contrat;TypeContrat;string;False;Modalité de facturation
+Croissance;Points;int64;False;Hypothèse annuelle en points
+Inflation;Points;int64;False;Hypothèse annuelle en points
+Horizon;Pas;int64;False;Rang de 1 à 18
+Horizon;Echeance;string;False;Mois projeté à compter de janvier
+Horizon;Trimestre;string;False;Trimestre projeté de T1 à T6
+Finance;ID;int64;False;Numéro unique de ligne
+Finance;DateMois;dateTime;True;Premier jour du mois
+Finance;Groupe;string;True;Pôle de rattachement
+Finance;Famille;string;True;Type de contrat
+Finance;Alertes;int64;True;Jalons en retard sur 200 contrôles
+Finance;Occupation;int64;True;Occupation réservée en points
+Finance;IndexCout;int64;True;Indice de coût en base 100
+Finance;Duree;int64;True;Durée en mois
+Finance;Cible;int64;True;Résultat inférieur à l’objectif, 0 ou 1
+Finance;Plan;int64;True;Ventes budgétées
+Finance;CA;int64;True;Ventes réalisées
+Finance;ChargesPlan;int64;True;Coûts prévus
+Finance;Charges;int64;True;Coûts constatés
+Finance;Objectif;int64;True;EBITDA prévu
+Finance;EBITDA;int64;True;EBITDA réalisé
+Revue;ID;int64;True;Identifiant de ligne
+Revue;DateMois;dateTime;True;Premier jour du mois
+Revue;Groupe;string;True;Pôle de rattachement
+Revue;Famille;string;True;Type du contrat
+Revue;Methode;string;False;Méthode de sélection
+Revue;Note;double;True;Probabilité ou montant du budget pour le témoin
+Revue;Cible;int64;True;Écart défavorable
+Revue;Montant;int64;True;Partie positive du manque à gagner contre budget
+Revue;Rang;int64;True;Ordre décroissant par mois et par méthode
+Revue;Retenu;int64;True;1 pour les 22 premiers rangs de chaque mois

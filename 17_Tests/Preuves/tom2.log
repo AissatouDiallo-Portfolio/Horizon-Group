@@ -1,0 +1,8 @@
+Aissatou Diallo / Horizon Group / Archive des contrôles V2
+
+Microsoft.AnalysisServices.Tabular.Database DeserializeDatabase(System.String, Microsoft.AnalysisServices.Tabular.DeserializeOptions, Microsoft.AnalysisServices.CompatibilityMode)
+HorizonGroup 8 6 4
+measures 55
+refs [('Finance', 'Calendrier'), ('Finance', 'Pole'), ('Finance', 'Contrat'), ('Revue', 'Calendrier'), ('Revue', 'Pole'), ('Revue', 'Contrat')]
+[('Lecture_CON', 1), ('Lecture_LOG', 1), ('Lecture_SUP', 1), ('Lecture_FOR', 1)]
+TMDL ok 8 55

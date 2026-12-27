@@ -1,0 +1,17 @@
+﻿Champ,Description
+ID,Identifiant unique après dédoublonnage
+Mois,Mois de référence au format AAAA-MM
+Groupe,"Pôle · Conseil, Logiciels, Support, Formation"
+Famille,"Contrat · Forfait, Régie, Abonnement"
+Alertes,Jalons décalés parmi les 200 derniers points projet
+Cible,"Résultat opérationnel avant amortissements inférieur au budget, 1 si oui, 0 sinon"
+Nombre,Effectif de la cellule mensuelle
+Occupation,Taux de charge réservé en %
+IndexCout,Indice de coût base 100
+Duree,Durée contractuelle en mois
+Plan,CA budgété en €
+CA,CA reconnu en €
+ChargesPlan,Charges prévues en €
+Charges,Charges réelles en €
+Objectif,EBITDA prévu en €
+EBITDA,EBITDA réalisé en €

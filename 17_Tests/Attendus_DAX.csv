@@ -1,0 +1,45 @@
+﻿Controle;Expression;Attendu;Tolerance
+Lignes brutes nettoyées;[Volume];10368.0;0.001
+Jours du calendrier;COUNTROWS('Calendrier');1461.0;0.001
+Lignes classées, 4 méthodes;COUNTROWS('Revue');10368.0;0.001
+Pôles distincts;COUNTROWS('Pole');4.0;0.001
+Types de contrat;COUNTROWS('Contrat');3.0;0.001
+CA réalisé 2025;CALCULATE([CA réalisé], 'Calendrier'[Exercice] = 2025);82926178.0;1e-06
+Charges réelles 2025;CALCULATE([Charges réelles], 'Calendrier'[Exercice] = 2025);66131665.0;1e-06
+EBITDA réalisé 2025;CALCULATE([EBITDA réalisé], 'Calendrier'[Exercice] = 2025);16794513.0;1e-06
+EBITDA budget 2025;CALCULATE([EBITDA budget], 'Calendrier'[Exercice] = 2025);18743894.0;1e-06
+Écart EBITDA 2025;CALCULATE([Écart EBITDA], 'Calendrier'[Exercice] = 2025);-1949381.0;1e-06
+Écart CA 2025;CALCULATE([Écart CA], 'Calendrier'[Exercice] = 2025);-1039169.0;1e-06
+Effet charges 2025;CALCULATE([Effet charges], 'Calendrier'[Exercice] = 2025);-910212.0;1e-06
+Contrôle du pont 2025;CALCULATE([Contrôle du pont], 'Calendrier'[Exercice] = 2025);0.0;1e-06
+Contrôle comptable 2025;CALCULATE([Contrôle comptable], 'Calendrier'[Exercice] = 2025);0.0;1e-06
+EBITDA N-1 2025;CALCULATE([EBITDA N-1], 'Calendrier'[Exercice] = 2025);15685224.0;1e-06
+Cumul EBITDA 2025;CALCULATE([Cumul EBITDA], 'Calendrier'[Exercice] = 2025);16794513.0;1e-06
+Derniers 12 mois 2025;CALCULATE([Derniers 12 mois], 'Calendrier'[Exercice] = 2025);16794513.0;1e-06
+Volume 2025;CALCULATE([Volume], 'Calendrier'[Exercice] = 2025);2592.0;1e-06
+Marge réelle 2025;CALCULATE([Marge réelle], 'Calendrier'[Exercice] = 2025);0.20252365905492473;1e-06
+Absence de référence en 2022;CALCULATE(IF(ISBLANK([EBITDA N-1]),1,0), 'Calendrier'[Exercice] = 2022);1.0;0.001
+Plusieurs exercices, comparable masqué;IF(ISBLANK([EBITDA N-1]),1,0);1.0;0.001
+Écart Support;"CALCULATE([Écart EBITDA], 'Calendrier'[Exercice] = 2025, 'Pole'[Pole] = ""Support"")";-1068278.0;0.001
+Écart Support et abonnement;"CALCULATE([Écart EBITDA], 'Calendrier'[Exercice] = 2025, 'Pole'[Pole] = ""Support"", 'Contrat'[TypeContrat] = ""Abonnement"")";-467092.0;0.001
+Exclure un contrat hors pôle;"CALCULATE(IF(ISBLANK([Lecture du budget]),1,0), 'Calendrier'[Exercice] = 2022, 'Pole'[Pole] = ""Support"", 'Finance'[ID] = 1)";1.0;0.001
+Prévision 2025 groupe  (5 / 3);CALCULATE([EBITDA projeté], 'Calendrier'[Exercice] = 2025, 'Croissance'[Points] = 5, 'Inflation'[Points] = 3);30557305.561400004;0.01
+Prévision 2025 groupe  (5 / 5);CALCULATE([EBITDA projeté], 'Calendrier'[Exercice] = 2025, 'Croissance'[Points] = 5, 'Inflation'[Points] = 5);27740461.455000002;0.01
+Prévision 2025 groupe  (4 / 3);CALCULATE([EBITDA projeté], 'Calendrier'[Exercice] = 2025, 'Croissance'[Points] = 4, 'Inflation'[Points] = 3);28785763.707500003;0.01
+Prévision 2024 Support Régie (5 / 3);"CALCULATE([EBITDA projeté], 'Calendrier'[Exercice] = 2024, 'Pole'[Pole] = ""Support"", 'Contrat'[TypeContrat] = ""Régie"", 'Croissance'[Points] = 5, 'Inflation'[Points] = 3)";2175861.8279000004;0.01
+Prévision 2023 Conseil Forfait (0 / 0);"CALCULATE([EBITDA projeté], 'Calendrier'[Exercice] = 2023, 'Pole'[Pole] = ""Conseil"", 'Contrat'[TypeContrat] = ""Forfait"", 'Croissance'[Points] = 0, 'Inflation'[Points] = 0)";2217842.0;0.01
+Prévision 2022 Formation Abonnement (-10 / 20);"CALCULATE([EBITDA projeté], 'Calendrier'[Exercice] = 2022, 'Pole'[Pole] = ""Formation"", 'Contrat'[TypeContrat] = ""Abonnement"", 'Croissance'[Points] = -10, 'Inflation'[Points] = 20)";-1832102.2799999989;0.01
+Prévision 2024 Logiciels  (20 / -10);"CALCULATE([EBITDA projeté], 'Calendrier'[Exercice] = 2024, 'Pole'[Pole] = ""Logiciels"", 'Croissance'[Points] = 20, 'Inflation'[Points] = -10)";18181553.039999995;0.01
+Sans segment, base la plus récente;[EBITDA projeté];30557305.561400004;0.01
+Sans segment, taux égaux;[Résultat à taux égaux];27740461.455000002;0.01
+Sans segment, sensibilité;[Effet maîtrise des coûts];2816844.106400002;0.01
+File mensuelle;[File mensuelle];264.0;1e-06
+Dérives repérées;[Dérives repérées];259.0;1e-06
+Couverture en euros;[Couverture en euros];897221.0;1e-06
+Rappel logistique;[Rappel logistique];0.1599752933909821;1e-06
+Couverture logistique;[Couverture logistique];0.2618111350583517;1e-06
+Support, file mensuelle;"CALCULATE([File mensuelle], 'Calendrier'[Exercice] = 2025, 'Pole'[Pole] = ""Support"")";147.0;0.001
+Support, montant repéré;"CALCULATE([Couverture en euros], 'Calendrier'[Exercice] = 2025, 'Pole'[Pole] = ""Support"")";520969.0;0.001
+Écarts repérés, Neurones;"CALCULATE([Incidents repérés], 'Revue'[Methode] = ""Neurones"" )";253.0;0.001
+Écarts repérés, Gradient;"CALCULATE([Incidents repérés], 'Revue'[Methode] = ""Gradient"" )";255.0;0.001
+Écarts repérés, Budget;"CALCULATE([Incidents repérés], 'Revue'[Methode] = ""Budget"" )";158.0;0.001

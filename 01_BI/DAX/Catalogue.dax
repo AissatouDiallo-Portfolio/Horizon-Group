@@ -1,0 +1,236 @@
+// Aissatou Diallo / Horizon Group
+// Finance / 01 Résultat — Ventes comptabilisées.
+CA réalisé =
+SUM('Finance'[CA])
+
+// Finance / 01 Résultat — Ventes inscrites au budget.
+CA budgété =
+SUM('Finance'[Plan])
+
+// Finance / 01 Résultat — Charges opérationnelles constatées, affichées en positif.
+Charges réelles =
+SUM('Finance'[Charges])
+
+// Finance / 01 Résultat — Charges opérationnelles budgétées, en positif.
+Charges prévues =
+SUM('Finance'[ChargesPlan])
+
+// Finance / 01 Résultat — Ventes diminuées des charges opérationnelles dans ce cas simplifié.
+EBITDA réalisé =
+SUM('Finance'[EBITDA])
+
+// Finance / 01 Résultat — Objectif de résultat avant amortissements.
+EBITDA budget =
+SUM('Finance'[Objectif])
+
+// Finance / 02 Écarts — Effet des ventes sur le résultat.
+Écart CA =
+[CA réalisé] - [CA budgété]
+
+// Finance / 02 Écarts — Une valeur positive signale un dépassement de coûts.
+Écart charges =
+[Charges réelles] - [Charges prévues]
+
+// Finance / 02 Écarts — Contribution des charges à la variation de résultat.
+Effet charges =
+-[Écart charges]
+
+// Finance / 02 Écarts — Une valeur négative signale un retard sur le budget.
+Écart EBITDA =
+[EBITDA réalisé] - [EBITDA budget]
+
+// Finance / 02 Écarts — Écart du résultat rapporté à la valeur absolue du budget.
+Écart relatif =
+DIVIDE([Écart EBITDA], ABS([EBITDA budget]))
+
+// Finance / 02 Écarts — Ratio des montants cumulés, sans moyenne de ratios.
+Marge réelle =
+DIVIDE([EBITDA réalisé],[CA réalisé])
+
+// Finance / 02 Écarts — Marge inscrite au budget.
+Marge prévue =
+DIVIDE([EBITDA budget],[CA budgété])
+
+// Finance / 02 Écarts — Écart entre les marges en points de pourcentage.
+Écart de marge =
+IF(NOT ISBLANK([Marge réelle]) && NOT ISBLANK([Marge prévue]),100 * ([Marge réelle]-[Marge prévue]))
+
+// Finance / 02 Écarts — Nombre de lignes de contrats et non de clients.
+Volume =
+COUNTROWS(Finance)
+
+// Finance / 02 Écarts — Nombre de lignes sous le budget.
+Sous objectif =
+SUM('Finance'[Cible])
+
+// Finance / 02 Écarts — Fréquence de sous-performance.
+Part sous objectif =
+DIVIDE([Sous objectif],[Volume])
+
+// Finance / 02 Écarts — Somme des écarts défavorables avant compensation des lignes favorables.
+Écart brut défavorable =
+SUMX('Finance', MAX(0,'Finance'[Objectif]-'Finance'[EBITDA]))
+
+// Finance / 02 Écarts — Contribution du pôle au chiffre d’affaires de la sélection.
+Part du CA visible =
+DIVIDE([CA réalisé],CALCULATE([CA réalisé],ALLSELECTED('Pole'[Pole])))
+
+// Finance / 02 Écarts — Le rang 1 désigne l’écart le moins favorable dans la sélection.
+Rang de dérive =
+IF(ISINSCOPE('Pole'[Pole]), RANKX(ALLSELECTED('Pole'[Pole]), [Écart EBITDA], , ASC, DENSE))
+
+// Finance / 02 Écarts — Doit être nul dans tout contexte.
+Contrôle du pont =
+[Écart EBITDA]-[Écart CA]-[Effet charges]
+
+// Finance / 02 Écarts — Vérifie la réconciliation des trois agrégats.
+Contrôle comptable =
+[EBITDA réalisé]-[CA réalisé]+[Charges réelles]
+
+// Finance / 02 Écarts — Qualifie le sens de l’écart.
+Lecture du budget =
+SWITCH(TRUE(), ISBLANK([EBITDA réalisé]),BLANK(),[Écart EBITDA]<0,"Sous le budget",[Écart EBITDA]>0,"Au-dessus du budget","Conforme")
+
+// Finance / 03 Temps — Même période de l’exercice précédent.
+CA N-1 =
+IF(HASONEVALUE('Calendrier'[Exercice]),CALCULATE([CA réalisé],SAMEPERIODLASTYEAR('Calendrier'[Date])))
+
+// Finance / 03 Temps — Résultat de la période homologue.
+EBITDA N-1 =
+IF(HASONEVALUE('Calendrier'[Exercice]),CALCULATE([EBITDA réalisé],SAMEPERIODLASTYEAR('Calendrier'[Date])))
+
+// Finance / 03 Temps — Variation absolue de résultat. Reste vide si aucun comparable.
+Variation annuelle =
+VAR Prec = [EBITDA N-1] RETURN IF(NOT ISBLANK(Prec),[EBITDA réalisé]-Prec)
+
+// Finance / 03 Temps — Évolution du résultat par rapport à la période homologue.
+Croissance annuelle =
+DIVIDE([Variation annuelle],ABS([EBITDA N-1]))
+
+// Finance / 03 Temps — Montant cumulé depuis janvier.
+Cumul EBITDA =
+IF(HASONEVALUE('Calendrier'[Exercice]),TOTALYTD([EBITDA réalisé],'Calendrier'[Date]))
+
+// Finance / 03 Temps — Objectif cumulé depuis janvier.
+Cumul budget =
+IF(HASONEVALUE('Calendrier'[Exercice]),TOTALYTD([EBITDA budget],'Calendrier'[Date]))
+
+// Finance / 03 Temps — Douze mois disponibles jusqu’à la fin de période.
+Derniers 12 mois =
+VAR FinPeriode=MAX('Calendrier'[Date]) RETURN IF(FinPeriode>=DATE(2022,12,31),CALCULATE([EBITDA réalisé],REMOVEFILTERS('Calendrier'),DATESINPERIOD('Calendrier'[Date],FinPeriode,-12,MONTH)))
+
+// Finance / 03 Temps — Écart moyen par mois visible.
+Écart moyen mensuel =
+AVERAGEX(VALUES('Calendrier'[Periode]),[Écart EBITDA])
+
+// Finance / 04 Prévision — Dernier exercice visible si plusieurs sont sélectionnés. La base retient douze mois.
+Exercice de base =
+SELECTEDVALUE('Calendrier'[Exercice],MAX('Calendrier'[Exercice]))
+
+// Finance / 04 Prévision — Par défaut +5 % par an.
+Hypothèse ventes =
+DIVIDE(SELECTEDVALUE('Croissance'[Points],5),100)
+
+// Finance / 04 Prévision — Par défaut +3 % par an.
+Hypothèse charges =
+DIVIDE(SELECTEDVALUE('Inflation'[Points],3),100)
+
+// Finance / 04 Prévision — M01 est janvier de l’année suivante.
+Période projetée =
+VAR PasMois = SELECTEDVALUE('Horizon'[Pas]) RETURN IF(NOT ISBLANK(PasMois),FORMAT(EDATE(DATE([Exercice de base],12,1),PasMois),"yyyy-MM"))
+
+// Finance / 04 Prévision — Projection par mois homologue de l’année choisie. Les pôles, contrats et rôles restent filtrés.
+CA projeté =
+VAR AnBase = [Exercice de base]
+VAR Taux = [Hypothèse ventes]
+RETURN SUMX(
+    VALUES('Horizon'[Pas]),
+    VAR Num = 'Horizon'[Pas]
+    VAR Origine = 1 + MOD(Num - 1,12)
+    VAR BaseMois = CALCULATE([CA réalisé], REMOVEFILTERS('Calendrier'), 'Calendrier'[Exercice] = AnBase, 'Calendrier'[MoisNo] = Origine)
+    RETURN BaseMois * POWER(1 + Taux, IF(Num > 12, 2, 1))
+)
+
+// Finance / 04 Prévision — Projection par mois homologue de l’année choisie. Les pôles, contrats et rôles restent filtrés.
+Charges projetées =
+VAR AnBase = [Exercice de base]
+VAR Taux = [Hypothèse charges]
+RETURN SUMX(
+    VALUES('Horizon'[Pas]),
+    VAR Num = 'Horizon'[Pas]
+    VAR Origine = 1 + MOD(Num - 1,12)
+    VAR BaseMois = CALCULATE([Charges réelles], REMOVEFILTERS('Calendrier'), 'Calendrier'[Exercice] = AnBase, 'Calendrier'[MoisNo] = Origine)
+    RETURN BaseMois * POWER(1 + Taux, IF(Num > 12, 2, 1))
+)
+
+// Finance / 04 Prévision — Résultat prévisionnel des mois projetés visibles.
+EBITDA projeté =
+[CA projeté]-[Charges projetées]
+
+// Finance / 04 Prévision — Marge des mois projetés visibles.
+Marge projetée =
+DIVIDE([EBITDA projeté],[CA projeté])
+
+// Finance / 04 Prévision — Charges en croissance au même rythme que les ventes. Utilisé au taux de 5 % par défaut.
+Résultat à taux égaux =
+VAR TauxPoints = SELECTEDVALUE('Croissance'[Points],5) RETURN CALCULATE([EBITDA projeté],REMOVEFILTERS('Inflation'),TREATAS({TauxPoints},'Inflation'[Points]))
+
+// Finance / 04 Prévision — Effet conditionnel du différentiel de croissance des charges.
+Effet maîtrise des coûts =
+[EBITDA projeté]-[Résultat à taux égaux]
+
+// Revue / 05 Contrôles — Population de test par méthode. Vide si plusieurs méthodes sont agrégées.
+Lignes notées =
+IF(HASONEVALUE('Revue'[Methode]),COUNTROWS('Revue'))
+
+// Revue / 05 Contrôles — Incidents du test par méthode. Vide si plusieurs méthodes sont agrégées.
+Cas du test =
+IF(HASONEVALUE('Revue'[Methode]),SUM('Revue'[Cible]))
+
+// Revue / 05 Contrôles — Sous-ensemble de la liste nationale qui reste visible. Vide si plusieurs méthodes sont agrégées.
+Lignes revues =
+IF(HASONEVALUE('Revue'[Methode]),SUM('Revue'[Retenu]))
+
+// Revue / 05 Contrôles — Vrais positifs dans les revues. Vide si plusieurs méthodes sont agrégées.
+Incidents repérés =
+IF(HASONEVALUE('Revue'[Methode]),SUMX('Revue','Revue'[Cible]*'Revue'[Retenu]))
+
+// Revue / 05 Contrôles — Dérives brutes présentes dans les dossiers retenus, sans hypothèse de récupération. Vide si plusieurs méthodes sont agrégées.
+Montant couvert =
+IF(HASONEVALUE('Revue'[Methode]),SUMX('Revue','Revue'[Montant]*'Revue'[Retenu]))
+
+// Revue / 05 Contrôles — Vrais positifs parmi les alertes. Vide si plusieurs méthodes sont agrégées.
+Précision =
+IF(HASONEVALUE('Revue'[Methode]),DIVIDE([Incidents repérés],[Lignes revues]))
+
+// Revue / 05 Contrôles — Part de toutes les dérives observées retrouvée. Vide si plusieurs méthodes sont agrégées.
+Rappel =
+IF(HASONEVALUE('Revue'[Methode]),DIVIDE([Incidents repérés],[Cas du test]))
+
+// Revue / 05 Contrôles — Part du montant brut défavorable présente dans la file. Vide si plusieurs méthodes sont agrégées.
+Part couverte =
+IF(HASONEVALUE('Revue'[Methode]),DIVIDE([Montant couvert],SUM('Revue'[Montant])))
+
+// Revue / 05 Contrôles — Lignes contrôlées sans dérive. Vide si plusieurs méthodes sont agrégées.
+Faux positifs =
+IF(HASONEVALUE('Revue'[Methode]),[Lignes revues]-[Incidents repérés])
+
+// Revue / 06 Pilotage du risque — Vue du modèle sélectionné en validation, file de 22 par mois sur le test.
+File mensuelle =
+CALCULATE([Lignes revues],'Revue'[Methode]="Logistique")
+
+// Revue / 06 Pilotage du risque — Vue du modèle sélectionné en validation, file de 22 par mois sur le test.
+Dérives repérées =
+CALCULATE([Incidents repérés],'Revue'[Methode]="Logistique")
+
+// Revue / 06 Pilotage du risque — Vue du modèle sélectionné en validation, file de 22 par mois sur le test.
+Rappel logistique =
+CALCULATE([Rappel],'Revue'[Methode]="Logistique")
+
+// Revue / 06 Pilotage du risque — Vue du modèle sélectionné en validation, file de 22 par mois sur le test.
+Couverture en euros =
+CALCULATE([Montant couvert],'Revue'[Methode]="Logistique")
+
+// Revue / 06 Pilotage du risque — Vue du modèle sélectionné en validation, file de 22 par mois sur le test.
+Couverture logistique =
+CALCULATE([Part couverte],'Revue'[Methode]="Logistique")

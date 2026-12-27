@@ -1,0 +1,13 @@
+// Aissatou Diallo / Horizon Group
+// Table de repères par pôle, exercice 2025.
+// Pour éprouver chaque rôle, utiliser aussi Modélisation, Afficher comme, puis les pages du rapport.
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Pole'[Pole],
+    TREATAS({2025}, 'Calendrier'[Exercice]),
+    "Volume", [Volume], "CA", [CA réalisé], "EBITDA", [EBITDA réalisé],
+    "Ecart", [Écart EBITDA], "File", [File mensuelle],
+    "Cas", [Dérives repérées], "Montant", [Couverture en euros],
+    "Projection", [EBITDA projeté]
+)
+ORDER BY 'Pole'[Pole]

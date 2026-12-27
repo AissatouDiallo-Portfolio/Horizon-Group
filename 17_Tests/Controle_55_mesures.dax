@@ -1,0 +1,403 @@
+// Aissatou Diallo / Horizon Group
+// Sans rôle. 4 pôles x 55 mesures. Les 220 lignes doivent toutes afficher OK.
+// 2025, tous contrats, régression logistique, horizon M01, croissance 5 % et charges 3 %.
+// Les montants sont comparés avant formatage. Les observations nulles sont signalées.
+EVALUATE
+VAR ResultatsGroupe =
+    SUMMARIZECOLUMNS(
+        'Pole'[Pole],
+        TREATAS({2025}, 'Calendrier'[Exercice]),
+        TREATAS({1}, 'Horizon'[Pas]),
+        TREATAS({5}, 'Croissance'[Points]),
+        TREATAS({3}, 'Inflation'[Points]),
+        TREATAS({"Logistique"}, 'Revue'[Methode]),
+        "__m01", [CA réalisé],
+        "__m02", [CA budgété],
+        "__m03", [Charges réelles],
+        "__m04", [Charges prévues],
+        "__m05", [EBITDA réalisé],
+        "__m06", [EBITDA budget],
+        "__m07", [Écart CA],
+        "__m08", [Écart charges],
+        "__m09", [Effet charges],
+        "__m10", [Écart EBITDA],
+        "__m11", [Écart relatif],
+        "__m12", [Marge réelle],
+        "__m13", [Marge prévue],
+        "__m14", [Écart de marge],
+        "__m15", [Volume],
+        "__m16", [Sous objectif],
+        "__m17", [Part sous objectif],
+        "__m18", [Écart brut défavorable],
+        "__m19", [Part du CA visible],
+        "__m20", [Rang de dérive],
+        "__m21", [Contrôle du pont],
+        "__m22", [Contrôle comptable],
+        "__m23", [Lecture du budget],
+        "__m24", [CA N-1],
+        "__m25", [EBITDA N-1],
+        "__m26", [Variation annuelle],
+        "__m27", [Croissance annuelle],
+        "__m28", [Cumul EBITDA],
+        "__m29", [Cumul budget],
+        "__m30", [Derniers 12 mois],
+        "__m31", [Écart moyen mensuel],
+        "__m32", [Exercice de base],
+        "__m33", [Hypothèse ventes],
+        "__m34", [Hypothèse charges],
+        "__m35", [Période projetée],
+        "__m36", [CA projeté],
+        "__m37", [Charges projetées],
+        "__m38", [EBITDA projeté],
+        "__m39", [Marge projetée],
+        "__m40", [Résultat à taux égaux],
+        "__m41", [Effet maîtrise des coûts],
+        "__m42", [Lignes notées],
+        "__m43", [Cas du test],
+        "__m44", [Lignes revues],
+        "__m45", [Incidents repérés],
+        "__m46", [Montant couvert],
+        "__m47", [Précision],
+        "__m48", [Rappel],
+        "__m49", [Part couverte],
+        "__m50", [Faux positifs],
+        "__m51", [File mensuelle],
+        "__m52", [Dérives repérées],
+        "__m53", [Rappel logistique],
+        "__m54", [Couverture en euros],
+        "__m55", [Couverture logistique]
+    )
+RETURN
+    UNION(
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 1, "Indicateur", "CA réalisé",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 21147215, "Formation", 20910186, "Logiciels", 20573272, "Support", 20295505),"0.########","en-US"), "Observe", FORMAT([__m01],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 21147215, "Formation", 20910186, "Logiciels", 20573272, "Support", 20295505)
+                RETURN IF(NOT ISBLANK([__m01]) && NOT ISBLANK(ValeurSource) && ABS([__m01]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 2, "Indicateur", "CA budgété",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 21244832, "Formation", 21020987, "Logiciels", 20631957, "Support", 21067571),"0.########","en-US"), "Observe", FORMAT([__m02],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 21244832, "Formation", 21020987, "Logiciels", 20631957, "Support", 21067571)
+                RETURN IF(NOT ISBLANK([__m02]) && NOT ISBLANK(ValeurSource) && ABS([__m02]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 3, "Indicateur", "Charges réelles",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 16701592, "Formation", 16543022, "Logiciels", 16225322, "Support", 16661729),"0.########","en-US"), "Observe", FORMAT([__m03],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 16701592, "Formation", 16543022, "Logiciels", 16225322, "Support", 16661729)
+                RETURN IF(NOT ISBLANK([__m03]) && NOT ISBLANK(ValeurSource) && ABS([__m03]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 4, "Indicateur", "Charges prévues",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 16504130, "Formation", 16328906, "Logiciels", 16022900, "Support", 16365517),"0.########","en-US"), "Observe", FORMAT([__m04],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 16504130, "Formation", 16328906, "Logiciels", 16022900, "Support", 16365517)
+                RETURN IF(NOT ISBLANK([__m04]) && NOT ISBLANK(ValeurSource) && ABS([__m04]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 5, "Indicateur", "EBITDA réalisé",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 4445623, "Formation", 4367164, "Logiciels", 4347950, "Support", 3633776),"0.########","en-US"), "Observe", FORMAT([__m05],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 4445623, "Formation", 4367164, "Logiciels", 4347950, "Support", 3633776)
+                RETURN IF(NOT ISBLANK([__m05]) && NOT ISBLANK(ValeurSource) && ABS([__m05]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 6, "Indicateur", "EBITDA budget",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 4740702, "Formation", 4692081, "Logiciels", 4609057, "Support", 4702054),"0.########","en-US"), "Observe", FORMAT([__m06],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 4740702, "Formation", 4692081, "Logiciels", 4609057, "Support", 4702054)
+                RETURN IF(NOT ISBLANK([__m06]) && NOT ISBLANK(ValeurSource) && ABS([__m06]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 7, "Indicateur", "Écart CA",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", -97617, "Formation", -110801, "Logiciels", -58685, "Support", -772066),"0.########","en-US"), "Observe", FORMAT([__m07],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", -97617, "Formation", -110801, "Logiciels", -58685, "Support", -772066)
+                RETURN IF(NOT ISBLANK([__m07]) && NOT ISBLANK(ValeurSource) && ABS([__m07]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 8, "Indicateur", "Écart charges",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 197462, "Formation", 214116, "Logiciels", 202422, "Support", 296212),"0.########","en-US"), "Observe", FORMAT([__m08],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 197462, "Formation", 214116, "Logiciels", 202422, "Support", 296212)
+                RETURN IF(NOT ISBLANK([__m08]) && NOT ISBLANK(ValeurSource) && ABS([__m08]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 9, "Indicateur", "Effet charges",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", -197462, "Formation", -214116, "Logiciels", -202422, "Support", -296212),"0.########","en-US"), "Observe", FORMAT([__m09],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", -197462, "Formation", -214116, "Logiciels", -202422, "Support", -296212)
+                RETURN IF(NOT ISBLANK([__m09]) && NOT ISBLANK(ValeurSource) && ABS([__m09]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 10, "Indicateur", "Écart EBITDA",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", -295079, "Formation", -324917, "Logiciels", -261107, "Support", -1068278),"0.########","en-US"), "Observe", FORMAT([__m10],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", -295079, "Formation", -324917, "Logiciels", -261107, "Support", -1068278)
+                RETURN IF(NOT ISBLANK([__m10]) && NOT ISBLANK(ValeurSource) && ABS([__m10]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 11, "Indicateur", "Écart relatif",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", -0.062243735211, "Formation", -0.069247952028, "Logiciels", -0.056650850705, "Support", -0.22719390292),"0.########","en-US"), "Observe", FORMAT([__m11],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", -0.062243735211, "Formation", -0.069247952028, "Logiciels", -0.056650850705, "Support", -0.22719390292)
+                RETURN IF(NOT ISBLANK([__m11]) && NOT ISBLANK(ValeurSource) && ABS([__m11]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 12, "Indicateur", "Marge réelle",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 0.210222622695, "Formation", 0.208853426746, "Logiciels", 0.211339742166, "Support", 0.179043389164),"0.########","en-US"), "Observe", FORMAT([__m12],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 0.210222622695, "Formation", 0.208853426746, "Logiciels", 0.211339742166, "Support", 0.179043389164)
+                RETURN IF(NOT ISBLANK([__m12]) && NOT ISBLANK(ValeurSource) && ABS([__m12]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 13, "Indicateur", "Marge prévue",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 0.223146127962, "Formation", 0.223209357391, "Logiciels", 0.22339407745, "Support", 0.223189184933),"0.########","en-US"), "Observe", FORMAT([__m13],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 0.223146127962, "Formation", 0.223209357391, "Logiciels", 0.22339407745, "Support", 0.223189184933)
+                RETURN IF(NOT ISBLANK([__m13]) && NOT ISBLANK(ValeurSource) && ABS([__m13]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 14, "Indicateur", "Écart de marge",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", -1.292350526662, "Formation", -1.435593064508, "Logiciels", -1.205433528341, "Support", -4.414579576836),"0.########","en-US"), "Observe", FORMAT([__m14],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", -1.292350526662, "Formation", -1.435593064508, "Logiciels", -1.205433528341, "Support", -4.414579576836)
+                RETURN IF(NOT ISBLANK([__m14]) && NOT ISBLANK(ValeurSource) && ABS([__m14]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 15, "Indicateur", "Volume",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 648, "Formation", 648, "Logiciels", 648, "Support", 648),"0.########","en-US"), "Observe", FORMAT([__m15],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 648, "Formation", 648, "Logiciels", 648, "Support", 648)
+                RETURN IF(NOT ISBLANK([__m15]) && NOT ISBLANK(ValeurSource) && ABS([__m15]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 16, "Indicateur", "Sous objectif",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 375, "Formation", 385, "Logiciels", 360, "Support", 499),"0.########","en-US"), "Observe", FORMAT([__m16],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 375, "Formation", 385, "Logiciels", 360, "Support", 499)
+                RETURN IF(NOT ISBLANK([__m16]) && NOT ISBLANK(ValeurSource) && ABS([__m16]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 17, "Indicateur", "Part sous objectif",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 0.578703703704, "Formation", 0.594135802469, "Logiciels", 0.555555555556, "Support", 0.770061728395),"0.########","en-US"), "Observe", FORMAT([__m17],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 0.578703703704, "Formation", 0.594135802469, "Logiciels", 0.555555555556, "Support", 0.770061728395)
+                RETURN IF(NOT ISBLANK([__m17]) && NOT ISBLANK(ValeurSource) && ABS([__m17]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 18, "Indicateur", "Écart brut défavorable",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 724759, "Formation", 742755, "Logiciels", 693456, "Support", 1266008),"0.########","en-US"), "Observe", FORMAT([__m18],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 724759, "Formation", 742755, "Logiciels", 693456, "Support", 1266008)
+                RETURN IF(NOT ISBLANK([__m18]) && NOT ISBLANK(ValeurSource) && ABS([__m18]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 19, "Indicateur", "Part du CA visible",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 0.255012536572, "Formation", 0.252154223242, "Logiciels", 0.248091404864, "Support", 0.244741835322),"0.########","en-US"), "Observe", FORMAT([__m19],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 0.255012536572, "Formation", 0.252154223242, "Logiciels", 0.248091404864, "Support", 0.244741835322)
+                RETURN IF(NOT ISBLANK([__m19]) && NOT ISBLANK(ValeurSource) && ABS([__m19]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 20, "Indicateur", "Rang de dérive",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 3, "Formation", 2, "Logiciels", 4, "Support", 1),"0.########","en-US"), "Observe", FORMAT([__m20],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 3, "Formation", 2, "Logiciels", 4, "Support", 1)
+                RETURN IF(NOT ISBLANK([__m20]) && NOT ISBLANK(ValeurSource) && ABS([__m20]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 21, "Indicateur", "Contrôle du pont",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 0, "Formation", 0, "Logiciels", 0, "Support", 0),"0.########","en-US"), "Observe", FORMAT([__m21],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 0, "Formation", 0, "Logiciels", 0, "Support", 0)
+                RETURN IF(NOT ISBLANK([__m21]) && NOT ISBLANK(ValeurSource) && ABS([__m21]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 22, "Indicateur", "Contrôle comptable",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 0, "Formation", 0, "Logiciels", 0, "Support", 0),"0.########","en-US"), "Observe", FORMAT([__m22],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 0, "Formation", 0, "Logiciels", 0, "Support", 0)
+                RETURN IF(NOT ISBLANK([__m22]) && NOT ISBLANK(ValeurSource) && ABS([__m22]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 23, "Indicateur", "Lecture du budget",
+            "Attendu", SWITCH('Pole'[Pole], "Conseil", "Sous le budget", "Formation", "Sous le budget", "Logiciels", "Sous le budget", "Support", "Sous le budget"), "Observe", [__m23],
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", "Sous le budget", "Formation", "Sous le budget", "Logiciels", "Sous le budget", "Support", "Sous le budget")
+                RETURN IF(NOT ISBLANK([__m23]) && NOT ISBLANK(ValeurSource) && [__m23] == ValeurSource, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 24, "Indicateur", "CA N-1",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 19189965, "Formation", 19880492, "Logiciels", 19738578, "Support", 18897791),"0.########","en-US"), "Observe", FORMAT([__m24],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 19189965, "Formation", 19880492, "Logiciels", 19738578, "Support", 18897791)
+                RETURN IF(NOT ISBLANK([__m24]) && NOT ISBLANK(ValeurSource) && ABS([__m24]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 25, "Indicateur", "EBITDA N-1",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 4007748, "Formation", 4112855, "Logiciels", 4154527, "Support", 3410094),"0.########","en-US"), "Observe", FORMAT([__m25],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 4007748, "Formation", 4112855, "Logiciels", 4154527, "Support", 3410094)
+                RETURN IF(NOT ISBLANK([__m25]) && NOT ISBLANK(ValeurSource) && ABS([__m25]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 26, "Indicateur", "Variation annuelle",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 437875, "Formation", 254309, "Logiciels", 193423, "Support", 223682),"0.########","en-US"), "Observe", FORMAT([__m26],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 437875, "Formation", 254309, "Logiciels", 193423, "Support", 223682)
+                RETURN IF(NOT ISBLANK([__m26]) && NOT ISBLANK(ValeurSource) && ABS([__m26]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 27, "Indicateur", "Croissance annuelle",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 0.109257118961, "Formation", 0.061832717176, "Logiciels", 0.046557165232, "Support", 0.065594086263),"0.########","en-US"), "Observe", FORMAT([__m27],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 0.109257118961, "Formation", 0.061832717176, "Logiciels", 0.046557165232, "Support", 0.065594086263)
+                RETURN IF(NOT ISBLANK([__m27]) && NOT ISBLANK(ValeurSource) && ABS([__m27]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 28, "Indicateur", "Cumul EBITDA",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 4445623, "Formation", 4367164, "Logiciels", 4347950, "Support", 3633776),"0.########","en-US"), "Observe", FORMAT([__m28],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 4445623, "Formation", 4367164, "Logiciels", 4347950, "Support", 3633776)
+                RETURN IF(NOT ISBLANK([__m28]) && NOT ISBLANK(ValeurSource) && ABS([__m28]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 29, "Indicateur", "Cumul budget",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 4740702, "Formation", 4692081, "Logiciels", 4609057, "Support", 4702054),"0.########","en-US"), "Observe", FORMAT([__m29],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 4740702, "Formation", 4692081, "Logiciels", 4609057, "Support", 4702054)
+                RETURN IF(NOT ISBLANK([__m29]) && NOT ISBLANK(ValeurSource) && ABS([__m29]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 30, "Indicateur", "Derniers 12 mois",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 4445623, "Formation", 4367164, "Logiciels", 4347950, "Support", 3633776),"0.########","en-US"), "Observe", FORMAT([__m30],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 4445623, "Formation", 4367164, "Logiciels", 4347950, "Support", 3633776)
+                RETURN IF(NOT ISBLANK([__m30]) && NOT ISBLANK(ValeurSource) && ABS([__m30]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 31, "Indicateur", "Écart moyen mensuel",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", -24589.916666666668, "Formation", -27076.416666666668, "Logiciels", -21758.916666666668, "Support", -89023.166666666672),"0.########","en-US"), "Observe", FORMAT([__m31],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", -24589.916666666668, "Formation", -27076.416666666668, "Logiciels", -21758.916666666668, "Support", -89023.166666666672)
+                RETURN IF(NOT ISBLANK([__m31]) && NOT ISBLANK(ValeurSource) && ABS([__m31]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 32, "Indicateur", "Exercice de base",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 2025, "Formation", 2025, "Logiciels", 2025, "Support", 2025),"0.########","en-US"), "Observe", FORMAT([__m32],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 2025, "Formation", 2025, "Logiciels", 2025, "Support", 2025)
+                RETURN IF(NOT ISBLANK([__m32]) && NOT ISBLANK(ValeurSource) && ABS([__m32]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 33, "Indicateur", "Hypothèse ventes",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 0.05, "Formation", 0.05, "Logiciels", 0.05, "Support", 0.05),"0.########","en-US"), "Observe", FORMAT([__m33],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 0.05, "Formation", 0.05, "Logiciels", 0.05, "Support", 0.05)
+                RETURN IF(NOT ISBLANK([__m33]) && NOT ISBLANK(ValeurSource) && ABS([__m33]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 34, "Indicateur", "Hypothèse charges",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 0.03, "Formation", 0.03, "Logiciels", 0.03, "Support", 0.03),"0.########","en-US"), "Observe", FORMAT([__m34],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 0.03, "Formation", 0.03, "Logiciels", 0.03, "Support", 0.03)
+                RETURN IF(NOT ISBLANK([__m34]) && NOT ISBLANK(ValeurSource) && ABS([__m34]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 35, "Indicateur", "Période projetée",
+            "Attendu", SWITCH('Pole'[Pole], "Conseil", "2026-01", "Formation", "2026-01", "Logiciels", "2026-01", "Support", "2026-01"), "Observe", [__m35],
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", "2026-01", "Formation", "2026-01", "Logiciels", "2026-01", "Support", "2026-01")
+                RETURN IF(NOT ISBLANK([__m35]) && NOT ISBLANK(ValeurSource) && [__m35] == ValeurSource, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 36, "Indicateur", "CA projeté",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 1740242.700000000186, "Formation", 1952064.450000000186, "Logiciels", 1838706.450000000186, "Support", 1840088.25),"0.########","en-US"), "Observe", FORMAT([__m36],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 1740242.700000000186, "Formation", 1952064.450000000186, "Logiciels", 1838706.450000000186, "Support", 1840088.25)
+                RETURN IF(NOT ISBLANK([__m36]) && NOT ISBLANK(ValeurSource) && ABS([__m36]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 37, "Indicateur", "Charges projetées",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 1355616.989999999991, "Formation", 1495351.939999999944, "Logiciels", 1400268.520000000019, "Support", 1475367.880000000121),"0.########","en-US"), "Observe", FORMAT([__m37],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 1355616.989999999991, "Formation", 1495351.939999999944, "Logiciels", 1400268.520000000019, "Support", 1475367.880000000121)
+                RETURN IF(NOT ISBLANK([__m37]) && NOT ISBLANK(ValeurSource) && ABS([__m37]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 38, "Indicateur", "EBITDA projeté",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 384625.710000000196, "Formation", 456712.510000000242, "Logiciels", 438437.930000000168, "Support", 364720.369999999879),"0.########","en-US"), "Observe", FORMAT([__m38],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 384625.710000000196, "Formation", 456712.510000000242, "Logiciels", 438437.930000000168, "Support", 364720.369999999879)
+                RETURN IF(NOT ISBLANK([__m38]) && NOT ISBLANK(ValeurSource) && ABS([__m38]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 39, "Indicateur", "Marge projetée",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 0.22101843036, "Formation", 0.233963847864, "Logiciels", 0.238449117313, "Support", 0.198208085944),"0.########","en-US"), "Observe", FORMAT([__m39],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 0.22101843036, "Formation", 0.233963847864, "Logiciels", 0.238449117313, "Support", 0.198208085944)
+                RETURN IF(NOT ISBLANK([__m39]) && NOT ISBLANK(ValeurSource) && ABS([__m39]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 40, "Indicateur", "Résultat à taux égaux",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 358303.049999999988, "Formation", 427676.550000000047, "Logiciels", 411248.25, "Support", 336072.450000000012),"0.########","en-US"), "Observe", FORMAT([__m40],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 358303.049999999988, "Formation", 427676.550000000047, "Logiciels", 411248.25, "Support", 336072.450000000012)
+                RETURN IF(NOT ISBLANK([__m40]) && NOT ISBLANK(ValeurSource) && ABS([__m40]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 41, "Indicateur", "Effet maîtrise des coûts",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 26322.660000000207, "Formation", 29035.960000000196, "Logiciels", 27189.680000000168, "Support", 28647.919999999867),"0.########","en-US"), "Observe", FORMAT([__m41],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 26322.660000000207, "Formation", 29035.960000000196, "Logiciels", 27189.680000000168, "Support", 28647.919999999867)
+                RETURN IF(NOT ISBLANK([__m41]) && NOT ISBLANK(ValeurSource) && ABS([__m41]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 42, "Indicateur", "Lignes notées",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 648, "Formation", 648, "Logiciels", 648, "Support", 648),"0.########","en-US"), "Observe", FORMAT([__m42],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 648, "Formation", 648, "Logiciels", 648, "Support", 648)
+                RETURN IF(NOT ISBLANK([__m42]) && NOT ISBLANK(ValeurSource) && ABS([__m42]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 43, "Indicateur", "Cas du test",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 375, "Formation", 385, "Logiciels", 360, "Support", 499),"0.########","en-US"), "Observe", FORMAT([__m43],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 375, "Formation", 385, "Logiciels", 360, "Support", 499)
+                RETURN IF(NOT ISBLANK([__m43]) && NOT ISBLANK(ValeurSource) && ABS([__m43]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 44, "Indicateur", "Lignes revues",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 43, "Formation", 44, "Logiciels", 30, "Support", 147),"0.########","en-US"), "Observe", FORMAT([__m44],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 43, "Formation", 44, "Logiciels", 30, "Support", 147)
+                RETURN IF(NOT ISBLANK([__m44]) && NOT ISBLANK(ValeurSource) && ABS([__m44]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 45, "Indicateur", "Incidents repérés",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 43, "Formation", 42, "Logiciels", 28, "Support", 146),"0.########","en-US"), "Observe", FORMAT([__m45],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 43, "Formation", 42, "Logiciels", 28, "Support", 146)
+                RETURN IF(NOT ISBLANK([__m45]) && NOT ISBLANK(ValeurSource) && ABS([__m45]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 46, "Indicateur", "Montant couvert",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 152193, "Formation", 134933, "Logiciels", 89126, "Support", 520969),"0.########","en-US"), "Observe", FORMAT([__m46],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 152193, "Formation", 134933, "Logiciels", 89126, "Support", 520969)
+                RETURN IF(NOT ISBLANK([__m46]) && NOT ISBLANK(ValeurSource) && ABS([__m46]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 47, "Indicateur", "Précision",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 1, "Formation", 0.954545454545, "Logiciels", 0.933333333333, "Support", 0.993197278912),"0.########","en-US"), "Observe", FORMAT([__m47],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 1, "Formation", 0.954545454545, "Logiciels", 0.933333333333, "Support", 0.993197278912)
+                RETURN IF(NOT ISBLANK([__m47]) && NOT ISBLANK(ValeurSource) && ABS([__m47]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 48, "Indicateur", "Rappel",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 0.114666666667, "Formation", 0.109090909091, "Logiciels", 0.077777777778, "Support", 0.292585170341),"0.########","en-US"), "Observe", FORMAT([__m48],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 0.114666666667, "Formation", 0.109090909091, "Logiciels", 0.077777777778, "Support", 0.292585170341)
+                RETURN IF(NOT ISBLANK([__m48]) && NOT ISBLANK(ValeurSource) && ABS([__m48]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 49, "Indicateur", "Part couverte",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 0.209991183276, "Formation", 0.181665555937, "Logiciels", 0.128524376456, "Support", 0.411505298545),"0.########","en-US"), "Observe", FORMAT([__m49],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 0.209991183276, "Formation", 0.181665555937, "Logiciels", 0.128524376456, "Support", 0.411505298545)
+                RETURN IF(NOT ISBLANK([__m49]) && NOT ISBLANK(ValeurSource) && ABS([__m49]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 50, "Indicateur", "Faux positifs",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 0, "Formation", 2, "Logiciels", 2, "Support", 1),"0.########","en-US"), "Observe", FORMAT([__m50],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 0, "Formation", 2, "Logiciels", 2, "Support", 1)
+                RETURN IF(NOT ISBLANK([__m50]) && NOT ISBLANK(ValeurSource) && ABS([__m50]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 51, "Indicateur", "File mensuelle",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 43, "Formation", 44, "Logiciels", 30, "Support", 147),"0.########","en-US"), "Observe", FORMAT([__m51],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 43, "Formation", 44, "Logiciels", 30, "Support", 147)
+                RETURN IF(NOT ISBLANK([__m51]) && NOT ISBLANK(ValeurSource) && ABS([__m51]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 52, "Indicateur", "Dérives repérées",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 43, "Formation", 42, "Logiciels", 28, "Support", 146),"0.########","en-US"), "Observe", FORMAT([__m52],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 43, "Formation", 42, "Logiciels", 28, "Support", 146)
+                RETURN IF(NOT ISBLANK([__m52]) && NOT ISBLANK(ValeurSource) && ABS([__m52]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 53, "Indicateur", "Rappel logistique",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 0.114666666667, "Formation", 0.109090909091, "Logiciels", 0.077777777778, "Support", 0.292585170341),"0.########","en-US"), "Observe", FORMAT([__m53],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 0.114666666667, "Formation", 0.109090909091, "Logiciels", 0.077777777778, "Support", 0.292585170341)
+                RETURN IF(NOT ISBLANK([__m53]) && NOT ISBLANK(ValeurSource) && ABS([__m53]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 54, "Indicateur", "Couverture en euros",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 152193, "Formation", 134933, "Logiciels", 89126, "Support", 520969),"0.########","en-US"), "Observe", FORMAT([__m54],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 152193, "Formation", 134933, "Logiciels", 89126, "Support", 520969)
+                RETURN IF(NOT ISBLANK([__m54]) && NOT ISBLANK(ValeurSource) && ABS([__m54]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        ),
+        SELECTCOLUMNS(ResultatsGroupe,
+            "Perimetre", 'Pole'[Pole], "Ordre", 55, "Indicateur", "Couverture logistique",
+            "Attendu", FORMAT(SWITCH('Pole'[Pole], "Conseil", 0.209991183276, "Formation", 0.181665555937, "Logiciels", 0.128524376456, "Support", 0.411505298545),"0.########","en-US"), "Observe", FORMAT([__m55],"0.########","en-US"),
+            "Statut", VAR ValeurSource = SWITCH('Pole'[Pole], "Conseil", 0.209991183276, "Formation", 0.181665555937, "Logiciels", 0.128524376456, "Support", 0.411505298545)
+                RETURN IF(NOT ISBLANK([__m55]) && NOT ISBLANK(ValeurSource) && ABS([__m55]-ValeurSource) <= 0.000001, "OK", "A REVOIR")
+        )
+    )
+ORDER BY [Perimetre], [Ordre]
